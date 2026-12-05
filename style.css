@@ -1,0 +1,306 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b1118;
+  --panel: #141e29;
+  --text: #edf3f8;
+  --muted: #a9bac8;
+  --green: #31d69a;
+  --border: #293a49;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 18px;
+  background: linear-gradient(145deg, #101e2b, #102b2b);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-label {
+  display: inline-block;
+  color: var(--green);
+  border: 1px solid #26785d;
+  border-radius: 30px;
+  padding: 5px 14px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  letter-spacing: 3px;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero h2 {
+  font-size: clamp(17px, 4vw, 23px);
+  margin: 16px auto 10px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 12px auto 22px;
+}
+
+.hero a {
+  display: inline-block;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 7px;
+  padding: 9px 17px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero a:hover {
+  background: var(--green);
+  color: #07130f;
+}
+
+.container {
+  width: min(920px, 93%);
+  margin: 30px auto 60px;
+}
+
+.notice {
+  background: #17252b;
+  border: 1px solid #315548;
+  border-left: 4px solid var(--green);
+  padding: 18px;
+  border-radius: 9px;
+  margin-bottom: 28px;
+}
+
+.notice h3 {
+  color: var(--green);
+  margin-bottom: 7px;
+}
+
+.notice p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.toolbar {
+  margin-bottom: 20px;
+}
+
+.toolbar h2 {
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--panel);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+#searchInput:focus {
+  border-color: var(--green);
+}
+
+#resultCount {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.guide-list {
+  display: grid;
+  gap: 18px;
+}
+
+.guide-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 23px;
+  transition: border-color .2s, transform .2s;
+}
+
+.guide-card:hover {
+  border-color: #397d68;
+  transform: translateY(-2px);
+}
+
+.step {
+  display: block;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.guide-card h3 {
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.guide-card h4 {
+  font-size: 14px;
+  margin: 16px 0 5px;
+  color: #dce9f0;
+}
+
+.guide-card p,
+.guide-card li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.guide-card ul {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+
+.priority {
+  display: inline-block;
+  color: #ffd27a;
+  background: #49391e;
+  border: 1px solid #80632b;
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+pre {
+  background: #080e14;
+  border: 1px solid #263746;
+  border-radius: 7px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 13px 0 8px;
+  white-space: pre;
+}
+
+pre code {
+  color: #8df0bd;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.guide-card code {
+  color: #8df0bd;
+  font-family: Consolas, monospace;
+}
+
+.copy-btn {
+  background: #1d7658;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px 0 13px;
+}
+
+.copy-btn:hover {
+  background: #269a70;
+}
+
+.copy-btn:active {
+  transform: scale(.97);
+}
+
+.tip {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.timeline-heading {
+  padding: 20px 5px 5px;
+}
+
+.timeline-heading span {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.timeline-heading h2 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.timeline-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.problem-card {
+  border-left: 3px solid #d6a54b;
+}
+
+.guide-card.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #101922;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer h3 {
+  color: var(--green);
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 45px 16px;
+  }
+
+  .container {
+    width: 94%;
+  }
+
+  .guide-card {
+    padding: 17px;
+  }
+
+  .guide-card h3 {
+    font-size: 18px;
+  }
+
+  pre code {
+    font-size: 12px;
+  }
+}

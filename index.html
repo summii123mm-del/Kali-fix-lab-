@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <title>Kali Fix Lab | Mobile Kali Guide 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="top-label">ANDROID • KALI LINUX • 2026</div>
+  <h1>KALI FIX <span>LAB</span></h1>
+  <h2>How to Install Kali Linux in Mobile 2026 Without Error</h2>
+  <p>A complete NetHunter Rootless installation and troubleshooting guide based on real setup problems.</p>
+  <a href="https://www.kali.org/docs/nethunter/nethunter-rootless/" target="_blank" rel="noopener">Official Kali Documentation ↗</a>
+</header>
+
+<main class="container">
+
+  <section class="notice">
+    <h3>Before Installation</h3>
+    <p>This guide uses Kali NetHunter Rootless through Termux. It does not use the proot-distro installation method. Keep enough free storage, use a stable internet connection and do not close Termux during installation.</p>
+  </section>
+
+  <section class="toolbar">
+    <h2>Installation & Troubleshooting</h2>
+    <input id="searchInput" type="search" placeholder="Search installation, DNS, connection failed...">
+    <p id="resultCount"></p>
+  </section>
+
+  <section class="guide-list">
+
+    <article class="guide-card" data-search="termux setup install storage permission">
+      <span class="step">STEP 01</span>
+      <h3>Prepare Termux</h3>
+      <p>Install Termux from a trusted source, open it and allow storage permission.</p>
+      <pre><code>termux-setup-storage
+pkg update
+pkg upgrade -y
+pkg install wget -y</code></pre>
+      <button class="copy-btn">Copy commands</button>
+    </article>
+
+    <article class="guide-card" data-search="download kali nethunter rootless installer">
+      <span class="step">STEP 02</span>
+      <h3>Download NetHunter Installer</h3>
+      <p>Download the official NetHunter Rootless installer script.</p>
+      <pre><code>wget -O install-nethunter-termux https://offs.ec/2MceZWr
+chmod +x install-nethunter-termux</code></pre>
+      <button class="copy-btn">Copy commands</button>
+    </article>
+
+    <article class="guide-card" data-search="run installer option 1 select">
+      <span class="step">STEP 03</span>
+      <h3>Run Installer — Select Option 1</h3>
+      <p>Run the installer. When the menu appears, select Option 1, as used in this guide.</p>
+      <pre><code>./install-nethunter-termux</code></pre>
+      <button class="copy-btn">Copy command</button>
+      <div class="tip">This guide documents Option 1 only. Installer menus may change between versions, so read the prompt before confirming.</div>
+    </article>
+
+    <article class="guide-card" data-search="start kali linux nethunter terminal">
+      <span class="step">STEP 04</span>
+      <h3>Start Kali Linux</h3>
+      <p>After installation completes, enter the Kali environment.</p>
+      <pre><code>nethunter</code></pre>
+      <button class="copy-btn">Copy command</button>
+      <p class="tip">The short command <code>nh</code> may also be available.</p>
+    </article>
+
+    <div class="timeline-heading">
+      <span>AFTER INSTALLATION</span>
+      <h2>Problems I Faced — In Order</h2>
+      <p>These troubleshooting sections follow the order in which the problems happened during setup.</p>
+    </div>
+
+    <article class="guide-card problem-card" data-search="apt update failed dns network resolv.conf blank nameserver">
+      <span class="step">PROBLEM 01</span>
+      <span class="priority">FIRST PROBLEM</span>
+      <h3>APT Update Failed — DNS Problem</h3>
+      <p>After Kali was installed, <code>apt update</code> was not working. The <code>/etc/resolv.conf</code> file was blank. Adding DNS nameservers helped resolve the issue.</p>
+      <h4>Open the DNS configuration file:</h4>
+      <pre><code>nano /etc/resolv.conf</code></pre>
+      <h4>Add these two lines:</h4>
+      <pre><code>nameserver 8.8.8.8
+nameserver 8.8.4.4</code></pre>
+      <p>Save with CTRL + O, press Enter, then CTRL + X.</p>
+      <h4>Check DNS and update packages:</h4>
+      <pre><code>cat /etc/resolv.conf
+getent hosts kali.org
+apt update</code></pre>
+      <button class="copy-btn">Copy last commands</button>
+      <div class="tip">These are Google Public DNS addresses. If the file becomes blank again after restarting, check it again. DNS is one possible cause of apt update errors; repository and internet problems can also cause them.</div>
+    </article>
+
+    <article class="guide-card problem-card" data-search="vnc viewer connection failed kex unable connect localhost port 5901">
+      <span class="step">PROBLEM 02</span>
+      <span class="priority">SECOND PROBLEM</span>
+      <h3>VNC Viewer — Connection Failed</h3>
+      <p>After starting Kali's desktop server, the VNC Viewer app showed <strong>Connection Failed</strong> when trying to connect.</p>
+      <h4>Check and restart NetHunter KeX:</h4>
+      <pre><code>nethunter kex stop
+nethunter kex passwd
+nethunter kex &</code></pre>
+      <button class="copy-btn">Copy commands</button>
+      <h4>Check the connection settings:</h4>
+      <ul>
+        <li>Make sure the KeX server is running.</li>
+        <li>Use the local address <code>127.0.0.1</code> or <code>localhost</code>.</li>
+        <li>For the default display, check port <code>5901</code>.</li>
+        <li>Enter the KeX password you created.</li>
+        <li>Keep Termux running while connecting.</li>
+      </ul>
+      <div class="tip">Connection Failed can happen if the server is stopped, the address or port is incorrect, or the client cannot reach the local server. These are troubleshooting checks, not a claim that every cause is identical.</div>
+    </article>
+
+    <article class="guide-card problem-card" data-search="vnc black screen xfce desktop blank screen">
+      <span class="step">PROBLEM 03</span>
+      <span class="priority">THIRD PROBLEM</span>
+      <h3>VNC Connected but Black Screen Appeared</h3>
+      <p>After the connection started working, the VNC Viewer displayed a black screen instead of the Kali desktop.</p>
+      <h4>For a manual TigerVNC session, inspect startup settings:</h4>
+      <pre><code>mkdir -p ~/.vnc
+nano ~/.vnc/xstartup</code></pre>
+      <p>For an XFCE session, a common startup file is:</p>
+      <pre><code>#!/bin/sh
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+exec dbus-launch --exit-with-session startxfce4</code></pre>
+      <pre><code>chmod +x ~/.vnc/xstartup</code></pre>
+      <button class="copy-btn">Copy permission command</button>
+      <div class="tip">This example is for manual TigerVNC with XFCE. NetHunter KeX manages its own desktop startup, so do not replace its configuration with this file unless you are actually using manual TigerVNC.</div>
+    </article>
+
+    <article class="guide-card problem-card" data-search="vnc automatically stops disconnect session closes after some time">
+      <span class="step">PROBLEM 04</span>
+      <span class="priority">FOURTH PROBLEM</span>
+      <h3>VNC Automatically Stopped</h3>
+      <p>Another problem was that VNC stopped by itself after running for some time. The desktop connection was lost.</p>
+      <h4>Check whether KeX is still running:</h4>
+      <pre><code>nethunter kex</code></pre>
+      <h4>Start KeX again if it has stopped:</h4>
+      <pre><code>nethunter kex &</code></pre>
+      <button class="copy-btn">Copy commands</button>
+      <h4>Things to check on Android:</h4>
+      <ul>
+        <li>Allow Termux to run in the background.</li>
+        <li>Check Android battery optimization settings for Termux.</li>
+        <li>Do not force-stop Termux while using Kali.</li>
+        <li>Keep enough free RAM and storage.</li>
+        <li>Check whether the Android system is closing background apps.</li>
+      </ul>
+      <div class="tip">Android background restrictions can stop long-running sessions. These checks may help, but the exact original cause of the user's automatic shutdown was not confirmed.</div>
+    </article>
+
+    <div class="timeline-heading">
+      <span>ADDITIONAL TROUBLESHOOTING</span>
+      <h2>Other VNC & Desktop Issues</h2>
+    </div>
+
+    <article class="guide-card" data-search="xfce dbus session manager error">
+      <span class="step">EXTRA 01</span>
+      <h3>DBus and XFCE Session Errors</h3>
+      <p>XFCE may not start properly if the DBus session is missing.</p>
+      <pre><code>apt install dbus-x11 -y
+which dbus-launch</code></pre>
+      <button class="copy-btn">Copy commands</button>
+      <p class="tip">Check the exact error before changing startup configuration.</p>
+    </article>
+
+    <article class="guide-card" data-search="vnc port 5901 already in use display conflict">
+      <span class="step">EXTRA 02</span>
+      <h3>VNC Port 5901 Already in Use</h3>
+      <p>Another VNC session may already be using the default port.</p>
+      <pre><code>vncserver -list</code></pre>
+      <button class="copy-btn">Copy command</button>
+      <p>Only stop a session you have identified as yours:</p>
+      <pre><code>vncserver -kill :1</code></pre>
+      <button class="copy-btn">Copy stop command</button>
+      <p class="tip">Display :1 commonly uses port 5901. Do not stop unknown processes.</p>
+    </article>
+
+    <article class="guide-card" data-search="vnc display 1 2 3 stale sessions clean">
+      <span class="step">EXTRA 03</span>
+      <h3>VNC Display and Stale Sessions</h3>
+      <p>Old sessions on displays :1, :2 or :3 may cause conflicts.</p>
+      <pre><code>vncserver -list</code></pre>
+      <button class="copy-btn">Copy command</button>
+      <p class="tip">Check active sessions before stopping anything. Cleanup options differ between TigerVNC versions.</p>
+    </article>
+
+    <article class="guide-card" data-search="vnc resolution geometry 1280x720 depth 24">
+      <span class="step">EXTRA 04</span>
+      <h3>VNC Resolution Configuration</h3>
+      <p>For a manual TigerVNC session, set the display resolution to 1280×720.</p>
+      <pre><code>vncserver :1 -geometry 1280x720 -depth 24</code></pre>
+      <button class="copy-btn">Copy command</button>
+      <p class="tip">Use an unused display number. This command is for manual TigerVNC, not KeX.</p>
+    </article>
+
+    <article class="guide-card" data-search="termux x11 conflict vnc display black screen">
+      <span class="step">EXTRA 05</span>
+      <h3>Termux:X11 and VNC Conflict</h3>
+      <p>Termux:X11 and VNC use different display methods. Conflicting display settings can cause connection and display issues.</p>
+      <ul>
+        <li>Choose one display method at a time.</li>
+        <li>Check active sessions before starting another server.</li>
+        <li>Avoid starting duplicate servers on the same display.</li>
+      </ul>
+      <pre><code>vncserver -list</code></pre>
+      <button class="copy-btn">Copy command</button>
+    </article>
+
+    <article class="guide-card" data-search="stop vnc server kex stop shutdown">
+      <span class="step">EXTRA 06</span>
+      <h3>Stop VNC or KeX Properly</h3>
+      <p>For NetHunter KeX:</p>
+      <pre><code>nethunter kex stop</code></pre>
+      <button class="copy-btn">Copy command</button>
+      <p>For a manual TigerVNC display:</p>
+      <pre><code>vncserver -kill :1</code></pre>
+      <button class="copy-btn">Copy manual VNC command</button>
+    </article>
+
+  </section>
+
+  <section class="notice">
+    <h3>Important Technical Notes</h3>
+    <p>This guide follows the problem sequence reported during the setup. The exact historical fix for Connection Failed and automatic stopping has not been fully recovered, so the sections provide standard diagnostic checks rather than claiming an unverified fix. Manual TigerVNC commands and NetHunter KeX commands are separate methods.</p>
+  </section>
+
+</main>
+
+<footer>
+  <h3>KALI FIX LAB</h3>
+  <p>Learn • Install • Troubleshoot</p>
+  <p>Educational Android Linux Guide — 2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
